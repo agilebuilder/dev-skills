@@ -1,0 +1,13 @@
+{
+  "imageId": "img-iws3975f",
+  "imageName": "Debian 13.2 64位",
+  "instanceType": "S5.MEDIUM2",
+  "systemDisk": { "DiskType": "CLOUD_PREMIUM", "DiskSize": 30 },
+  "instanceChargeType": "SPOTPAID",
+  "internetAccessible": {
+    "PublicIpAssigned": true,
+    "InternetChargeType": "TRAFFIC_POSTPAID_BY_HOUR",
+    "InternetMaxBandwidthOut": 20
+  },
+  "loginSettings": { "Password": "YOUR_STRONG_PASSWORD_HERE" }
+}

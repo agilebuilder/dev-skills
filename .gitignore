@@ -1,0 +1,16 @@
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local secrets and runtime files
+.env
+.claude/tccli-cvm-defaults.json
+tccli-cvm-defaults.json
+*.pem
+*.key
+*.p12
+*.log
+tmp/
+temp/
