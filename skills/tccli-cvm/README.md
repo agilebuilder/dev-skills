@@ -1,69 +1,69 @@
 # tccli-cvm
 
-使用腾讯云 TCCLI 命令行工具管理 CVM 云服务器实例。
+[Chinese](README.zh-CN.md)
 
-## 适用场景
+Manage Tencent Cloud CVM instances with the TCCLI command-line tool.
 
-- 需要通过命令行创建、查询、启动、停止、删除腾讯云 CVM；
-- 需要管理启动模板、镜像、安全组；
-- 希望 AI 在创建实例前先询价、在销毁实例前清理关联资源。
+## Use Cases
 
-## 触发方式
+- Create, query, start, stop, restart, or delete Tencent Cloud CVM instances from the command line.
+- Manage launch templates, images, and security groups.
+- Ask the agent to quote prices before instance creation and clean related resources before destruction.
 
-在支持 skills 的 AI 工具中，使用以下方式触发：
+## Triggers
 
-- **自然语言**：
-  - "帮我创建一个腾讯云 CVM"
-  - "查询广州地域所有运行中的 CVM"
-  - "删除这台 CVM 并释放关联的 EIP 和数据盘"
+Natural language examples:
 
-- **显式调用**（部分平台支持）：
-  - `$tccli-cvm`
-  - `/tccli-cvm`
+- "Create a Tencent Cloud CVM."
+- "List all running CVM instances in Guangzhou."
+- "Delete this CVM and release the related EIP and data disks."
 
-## 主要能力
+Some platforms may also support:
 
-1. **实例全生命周期管理**：创建、查询、启动、停止、重启、修改、退还；
-2. **启动模板管理**：创建、查询、删除启动模板；
-3. **关联资源清理**：销毁实例时同步检查并释放 EIP、弹性数据盘；
-4. **默认配置**：支持读取和保存 `.claude/tccli-cvm-defaults.json` 作为本地默认值；
-5. **询价与提醒**：创建前先询价，竞价实例主动提醒回收风险。
+- `$tccli-cvm`
+- `/tccli-cvm`
 
-## 使用示例
+## Capabilities
 
-### 示例 1：创建实例
+1. **Instance lifecycle management**: create, query, start, stop, restart, modify, and terminate instances.
+2. **Launch template management**: create, query, and delete launch templates.
+3. **Related resource cleanup**: check and release EIPs and elastic data disks when destroying instances.
+4. **Local defaults**: read and save `.claude/tccli-cvm-defaults.json` as workspace-local defaults.
+5. **Pricing and risk reminders**: quote prices before creation and warn about spot instance reclamation risk.
 
-```
-用户：在广州地域创建一台 2核4G 的 Debian 服务器。
+## Example: Create an Instance
 
-AI：
-1. 检查 .claude/tccli-cvm-defaults.json 是否存在
-2. 确认地域、可用区等未默认参数
-3. 执行 InquiryPriceRunInstances 询价
-4. 用户确认后执行 RunInstances
-5. 轮询获取公网 IP
-```
+```text
+User: Create a 2-core 4-GB Debian server in Guangzhou.
 
-### 示例 2：保存默认配置
-
-```
-用户：以后创建实例都用这个配置，帮我保存为默认值。
-
-AI：
-1. 确认要保存的参数
-2. 写入 .claude/tccli-cvm-defaults.json
-3. 告知用户下次创建时会自动使用
+Agent:
+1. Check whether .claude/tccli-cvm-defaults.json exists.
+2. Confirm non-default parameters such as region and zone.
+3. Run InquiryPriceRunInstances.
+4. After user confirmation, run RunInstances.
+5. Poll for the public IP address.
 ```
 
-## 前置条件
+## Example: Save Defaults
 
-- 本地已安装 TCCLI；
-- 已执行 `tccli configure` 配置腾讯云密钥；
-- 子账号需具备 CVM、VPC、CBS 等相关权限。
+```text
+User: Use this configuration by default next time.
 
-## 注意事项
+Agent:
+1. Confirm the fields to save.
+2. Write .claude/tccli-cvm-defaults.json.
+3. Tell the user that the defaults will be reused next time.
+```
 
-- `.claude/tccli-cvm-defaults.json` 仅保存在本地工作区，已被 `.gitignore` 排除；
-- 密码建议通过环境变量或运行时输入提供，避免长期明文保存；
-- 销毁实例前会检查并释放 EIP 和弹性数据盘，避免持续计费。
-- 镜像 ID、机型、地域可用性和价格会变化；创建前应通过 TCCLI 实时查询并完成询价。
+## Prerequisites
+
+- TCCLI is installed locally.
+- `tccli configure` has been run with Tencent Cloud credentials.
+- The sub-account has the required CVM, VPC, CBS, and billing permissions.
+
+## Notes
+
+- `.claude/tccli-cvm-defaults.json` is stored only in the local workspace and should be ignored by Git.
+- Prefer environment variables or runtime user input for passwords instead of long-term plaintext storage.
+- Before instance destruction, check and release EIPs and elastic data disks to avoid continuing charges.
+- Image IDs, instance types, regional availability, and prices change. Query real-time data with TCCLI before creating resources.

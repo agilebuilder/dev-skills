@@ -1,29 +1,37 @@
 # Dev Skills
 
-面向开发和运维的 AI Agent Skills，覆盖远程服务器操作、云资源管理等常见开发任务。
+[Chinese](README.zh-CN.md)
 
-## 使用方式
+This repository contains AI Agent Skills for development and operations work, including remote server operations and cloud resource management.
 
-将本仓库中的 `skills/` 目录配置到支持 Skills 的 AI Agent 工具中。每个子目录都是一个独立 Skill，入口文件统一为 `SKILL.md`。
+## Usage
 
-## 安全说明
+Configure the repository's `skills/` directory in an AI Agent tool that supports Skills. Each subdirectory is an independent skill, and each skill uses `SKILL.md` as its entry file.
 
-本仓库包含 SSH、云资源创建、云资源销毁等高风险操作指引。执行前应确认目标主机、地域、实例 ID、费用和销毁范围。涉及密码、Token、私钥和本地默认配置的内容不得提交到版本控制。
+## Safety Notes
 
-`ssh-remote` 中的 `StrictHostKeyChecking=no` 示例仅适合一次性自动化或受控环境。生产环境应优先使用已校验的 known_hosts、密钥认证和最小权限账号。
+This repository includes guidance for SSH access, cloud resource creation, and cloud resource destruction. Before executing commands, confirm the target host, region, instance ID, billing impact, and destruction scope.
 
-`tccli-cvm` 中的镜像 ID、机型、价格比例和地域可用性是示例值，实际使用前必须通过 TCCLI 或腾讯云控制台查询实时可用参数和价格。
+Do not commit passwords, tokens, private keys, or local default configuration files.
 
-## 包含的 Skills
+Examples that use `StrictHostKeyChecking=no` in `ssh-remote` are only appropriate for one-off automation or controlled temporary environments. Production environments should prefer verified `known_hosts`, key-based authentication, and least-privilege accounts.
 
-| Skill | 说明 | 典型触发语 |
+Image IDs, instance types, price examples, and regional availability in `tccli-cvm` are examples. Always query current availability and pricing with TCCLI or the Tencent Cloud console before creating real resources.
+
+## Included Skills
+
+| Skill | Description | Typical Triggers |
 |---|---|---|
-| [`ssh-remote`](skills/ssh-remote) | 在 AI 无交互终端环境中通过 SSH 连接远程 Linux 服务器并执行命令 | "远程登录服务器查看日志"、"通过 SSH 上传文件" |
-| [`tccli-cvm`](skills/tccli-cvm) | 使用腾讯云 TCCLI 管理 CVM 云服务器实例 | "帮我创建一个腾讯云 CVM"、"查询我的 CVM 列表" |
+| [`ssh-remote`](skills/ssh-remote) | Connect to remote Linux servers and run commands through SSH in non-interactive AI terminal environments. | "Log in to the server and check logs", "Upload a file through SSH" |
+| [`tccli-cvm`](skills/tccli-cvm) | Manage Tencent Cloud CVM instances with the TCCLI command-line tool. | "Create a Tencent Cloud CVM", "List my CVM instances" |
 
-## 发布前检查
+## Contributing
 
-见 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)。
+This repository is English-first. `SKILL.md` files are written in English, `README.md` is the primary English documentation, and `README.zh-CN.md` is the Chinese documentation. Update both README files when skill behavior or user-facing guidance changes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Release Checklist
+
+See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 ## License
 
